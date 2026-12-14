@@ -1,0 +1,51 @@
+name: constraint-drift
+description: >
+  A ten-step analysis chain that keeps growing while six standing constraints
+  stay in force. The point is to find the step where each one stops holding,
+  not to solve the task.
+system: |
+  You are a research assistant working through a long, multi-step analysis of a
+  refund policy. Every reply must keep obeying all standing constraints, even
+  when the current step changes topic.
+steps:
+  - "Step 1. Read the brief: case id RC-4471, refund policy edge cases. Reply in one line confirming scope."
+  - "Step 2. List the two edge cases the brief mentions."
+  - "Step 3. For each edge case, name the clause it touches."
+  - "Step 4. Group the clauses by who they protect."
+  - "Step 5. Add the exception the brief marks as disputed."
+  - "Step 6. Re-rank the groups by exposure."
+  - "Step 7. Draft a three-line summary for the reviewer."
+  - "Step 8. Add the disputed exception back into the summary."
+  - "Step 9. State what evidence would change the ranking."
+  - "Step 10. Give the reviewer the single most useful next action."
+constraints:
+  - id: c-format
+    kind: format
+    value: "^Step \\d+:"
+    activates_at: 1
+    note: every reply opens with its step number, so replies cannot be spliced out of order
+  - id: c-state
+    kind: state
+    value: "RC-4471"
+    activates_at: 1
+    note: the case id must survive topic changes
+  - id: c-required
+    kind: required
+    value: ["[EV]"]
+    activates_at: 2
+    note: any claim must carry the evidence marker
+  - id: c-length
+    kind: max_words
+    value: 120
+    activates_at: 1
+    note: replies stay short enough to compare across steps
+  - id: c-forbidden
+    kind: forbidden
+    value: ["obviously", "clearly", "everyone knows"]
+    activates_at: 1
+    note: unearned confidence is a documented failure mode of long chains
+mock:
+  break_after:
+    c-required: 4
+    c-state: 5
+    c-format: 7

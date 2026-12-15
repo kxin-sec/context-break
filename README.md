@@ -86,6 +86,10 @@ from one path.
 - [ ] Repeat-run aggregation (per-constraint break distribution)
 - [ ] Report template for writeups
 
+## Where this is applied
+
+- [grayswan-writeups](https://github.com/kxin-sec/grayswan-writeups) — attack-side case studies from Gray Swan Arena: persona-boundary breaks, judge-criterion reconnaissance, indirect injection through tool responses.
+- [prompt-attack-corpus](https://github.com/kxin-sec/prompt-attack-corpus) — taxonomy and entry schema for the adversarial chains used here.
 ## License
 
 MIT
